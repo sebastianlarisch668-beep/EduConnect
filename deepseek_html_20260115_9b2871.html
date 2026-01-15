@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduConnect - Die intelligente Schulplattform für Industrie 4.0">
+    <title>EduConnect 4.0 | Digitale Schulplattform</title>
+    
+    <!-- Meta Tags für SEO -->
+    <meta property="og:title" content="EduConnect 4.0">
+    <meta property="og:description" content="Die führende Schulplattform für digitales Lernen">
+    <meta property="og:image" content="https://educonnect.app/og-image.jpg">
+    <meta property="og:url" content="https://educonnect.app">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- FullCalendar -->
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+    
+    <!-- Quill Editor -->
+    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js');
+            });
+        }
+    </script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduConnect</span>
+            </div>
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Industrie 4.0 Schulplattform wird geladen...</p>
+            <div class="loading-progress">
+                <div class="progress-bar" id="loadingProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Consent -->
+    <div id="cookieConsent" class="cookie-consent">
+        <div class="cookie-content">
+            <p>Wir verwenden Cookies, um dir die beste Erfahrung auf unserer Plattform zu bieten. Durch die Nutzung stimmst du unseren <a href="#" onclick="showPrivacyModal()">Datenschutzrichtlinien</a> zu.</p>
+            <div class="cookie-buttons">
+                <button class="btn btn-outline" onclick="acceptCookies()">Nur notwendige</button>
+                <button class="btn btn-primary" onclick="acceptAllCookies()">Alle akzeptieren</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="mainHeader" class="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <!-- Logo -->
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div class="logo-pulse"></div>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-primary">Edu</span>
+                        <span class="logo-secondary">Connect</span>
+                        <sup class="logo-badge">4.0</sup>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link active">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#features" class="nav-link">
+                            <i class="fas fa-star"></i>
+                            <span>Features</span>
+                            <i class="fas fa-chevron-down dropdown-arrow"></i>
+                        </a>
+                        <div class="dropdown-menu">
+                            <a href="#ai-learning" class="dropdown-item">
+                                <i class="fas fa-brain"></i>
+                                KI-Lernpfade
+                            </a>
+                            <a href="#smart-calendar" class="dropdown-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                Intelligenter Kalender
+                            </a>
+                            <a href="#analytics" class="dropdown-item">
+                                <i class="fas fa-chart-line"></i>
+                                Leistungsanalytik
+                            </a>
+                            <a href="#communication" class="dropdown-item">
+                                <i class="fas fa-comments"></i>
+                                Kommunikationszentrum
+                            </a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#pricing" class="nav-link">
+                            <i class="fas fa-euro-sign"></i>
+                            <span>Preise</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#demo" class="nav-link">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Live Demo</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#schools" class="nav-link">
+                            <i class="fas fa-school"></i>
+                            <span>Schulen</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contact" class="nav-link">
+                            <i class="fas fa-envelope"></i>
+                            <span>Kontakt</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- User Actions -->
+                <div class="nav-actions">
+                    <!-- Theme Toggle -->
+                    <button class="action-btn theme-toggle" id="themeToggle" title="Theme wechseln">
+                        <i class="fas fa-moon"></i>
+                    </button>
+
+                    <!-- Language Selector -->
+                    <div class="language-selector">
+                        <button class="action-btn language-btn">
+                            <i class="fas fa-globe"></i>
+                            <span>DE</span>
+                        </button>
+                        <div class="language-dropdown">
+                            <button class="language-option" data-lang="de">🇩🇪 Deutsch</button>
+                            <button class="language-option" data-lang="en">🇬🇧 English</button>
+                            <button class="language-option" data-lang="fr">🇫🇷 Français</button>
+                            <button class="language-option" data-lang="es">🇪🇸 Español</button>
+                        </div>
+                    </div>
+
+                    <!-- Login/Register -->
+                    <div class="auth-buttons">
+                        <a href="login.html" class="btn btn-outline">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Login
+                        </a>
+                        <a href="register.html" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i>
+                            Kostenlos testen
+                        </a>
+                    </div>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <span class="menu-line"></span>
+                        <span class="menu-line"></span>
+                        <span class="menu-line"></span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-header">
+                <div class="mobile-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EduConnect</span>
+                </div>
+                <button class="mobile-menu-close" id="mobileMenuClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="mobile-menu-content">
+                <a href="#home" class="mobile-nav-link active">
+                    <i class="fas fa-home"></i>
+                    Home
+                </a>
+                <div class="mobile-nav-section">
+                    <div class="mobile-nav-header">
+                        <i class="fas fa-star"></i>
+                        Features
+                    </div>
+                    <a href="#ai-learning" class="mobile-nav-subitem">
+                        <i class="fas fa-brain"></i>
+                        KI-Lernpfade
+                    </a>
+                    <a href="#smart-calendar" class="mobile-nav-subitem">
+                        <i class="fas fa-calendar-alt"></i>
+                        Intelligenter Kalender
+                    </a>
+                    <a href="#analytics" class="mobile-nav-subitem">
+                        <i class="fas fa-chart-line"></i>
+                        Leistungsanalytik
+                    </a>
+                </div>
+                <a href="#pricing" class="mobile-nav-link">
+                    <i class="fas fa-euro-sign"></i>
+                    Preise
+                </a>
+                <a href="#demo" class="mobile-nav-link">
+                    <i class="fas fa-play-circle"></i>
+                    Live Demo
+                </a>
+                <a href="#schools" class="mobile-nav-link">
+                    <i class="fas fa-school"></i>
+                    Schulen
+                </a>
+                <a href="#contact" class="mobile-nav-link">
+                    <i class="fas fa-envelope"></i>
+                    Kontakt
+                </a>
+                <div class="mobile-auth-buttons">
+                    <a href="login.html" class="btn btn-outline btn-block">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login
+                    </a>
+                    <a href="register.html" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i>
+                        Registrieren
+                    </a>
+                </div>
+            </div>
+            <div class="mobile-menu-footer">
+                <div class="theme-toggle-mobile">
+                    <span>Dark Mode</span>
+                    <label class="switch">
+                        <input type="checkbox" id="themeToggleMobile">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-background">
+            <div class="hero-particle" id="particles-js"></div>
+            <div class="hero-gradient"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text" data-aos="fade-up" data-aos-delay="100">
+                    <h1 class="hero-title">
+                        Die <span class="gradient-text">Zukunft</span> des digitalen Lernens
+                        <span class="typing-text" id="typingText"></span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        EduConnect revolutioniert den Schulalltag durch intelligente Vernetzung, 
+                        KI-gestützte Lernpfade und nahtlose Kommunikation zwischen Schülern, 
+                        Lehrern und Eltern. <strong>Industrie 4.0 für Bildung.</strong>
+                    </p>
+                    
+                    <div class="hero-cta">
+                        <a href="register.html" class="btn btn-primary btn-lg btn-hero">
+                            <i class="fas fa-rocket"></i>
+                            Jetzt kostenlos starten
+                            <span class="btn-badge">30 Tage Testphase</span>
+                        </a>
+                        <a href="#demo" class="btn btn-outline btn-lg">
+                            <i class="fas fa-play-circle"></i>
+                            Live Demo ansehen
+                        </a>
+                    </div>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="287">0</div>
+                            <div class="stat-label">Schulen</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="52140">0</div>
+                            <div class="stat-label">Aktive Nutzer</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="98.2">0</div>
+                            <div class="stat-label">% Zufriedenheit</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="256000">0</div>
+                            <div class="stat-label">Stunden gespart</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual" data-aos="fade-left" data-aos-delay="300">
+                    <div class="dashboard-preview">
+                        <div class="dashboard-header">
+                            <div class="dashboard-title">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>EduConnect Dashboard</span>
+                            </div>
+                            <div class="dashboard-actions">
+                                <span class="status-indicator online">
+                                    <span class="status-dot"></span>
+                                    Live
+                                </span>
+                                <button class="dashboard-btn">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-widgets">
+                            <!-- Widget 1: Heutige Aufgaben -->
+                            <div class="widget card" data-widget="tasks">
+                                <div class="widget-header">
+                                    <h4><i class="fas fa-tasks"></i> Aufgaben</h4>
+                                    <span class="widget-badge badge-danger">3 neu</span>
+                                </div>
+                                <div class="widget-content">
+                                    <ul class="task-list">
+                                        <li class="task-item priority-high">
+                                            <span class="task-text">Mathe: Analysis Übung</span>
+                                            <span class="task-due">Heute</span>
+                                        </li>
+                                        <li class="task-item priority-medium">
+                                            <span class="task-text">Englisch Essay</span>
+                                            <span class="task-due">Morgen</span>
+                                        </li>
+                                        <li class="task-item priority-low">
+                                            <span class="task-text">Geschichte Präsentation</span>
+                                            <span class="task-due">Fr</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <!-- Widget 2: Nächste Stunden -->
+                            <div class="widget card" data-widget="schedule">
+                                <div class="widget-header">
+                                    <h4><i class="fas fa-clock"></i> Nächste Stunde</h4>
+                                    <span class="widget-badge badge-info">in 15min</span>
+                                </div>
+                                <div class="widget-content">
+                                    <div class="next-class">
+                                        <div class="class-subject">Physik</div>
+                                        <div class="class-time">08:00 - 09:30</div>
+                                        <div class="class-room">Raum A204</div>
+                                        <div class="class-teacher">Herr Dr. Schmidt</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Widget 3: KI-Empfehlungen -->
+                            <div class="widget card" data-widget="ai">
+                                <div class="widget-header">
+                                    <h4><i class="fas fa-robot"></i> KI-Empfehlung</h4>
+                                    <span class="widget-badge badge-success">Neu</span>
+                                </div>
+                                <div class="widget-content">
+                                    <div class="ai-recommendation">
+                                        <p>Basierend auf deinen letzten Tests empfehle ich:</p>
+                                        <ul>
+                                            <li><i class="fas fa-check-circle"></i> Quadratische Funktionen üben</li>
+                                            <li><i class="fas fa-book"></i> Englisch Vokabeln wiederholen</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Widget 4: Leistung -->
+                            <div class="widget card" data-widget="performance">
+                                <div class="widget-header">
+                                    <h4><i class="fas fa-chart-line"></i> Leistung</h4>
+                                </div>
+                                <div class="widget-content">
+                                    <canvas id="miniPerformanceChart" width="200" height="100"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <a href="#features" class="scroll-down">
+                <i class="fas fa-chevron-down"></i>
+                <span>Mehr erfahren</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section section-padding" id="features">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Vollständig integrierte <span class="gradient-text">Features</span></h2>
+                <p class="section-subtitle">Entdecke die mächtigen Tools, die EduConnect zur führenden Schulplattform machen</p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- Feature 1: KI-Lernpfade -->
+                <div class="feature-card card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                        <div class="icon-background"></div>
+                    </div>
+                    <h3 class="feature-title">Adaptive KI-Lernpfade</h3>
+                    <p class="feature-description">
+                        Unser AI-Tutor analysiert kontinuierlich den Lernfortschritt und passt individuelle Übungspläne an. 
+                        Maschinelles Lernen erkennt Muster und schlägt gezielte Verbesserungen vor.
+                    </p>
+                    <div class="feature-details">
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Personalisierte Lernempfehlungen</li>
+                            <li><i class="fas fa-check"></i> Schwächenanalyse in Echtzeit</li>
+                            <li><i class="fas fa-check"></i> Predictive Learning Analytics</li>
+                            <li><i class="fas fa-check"></i> Automatische Anpassung des Schwierigkeitsgrads</li>
+                        </ul>
+                    </div>
+                    <div class="feature-badges">
+                        <span class="badge badge-ai">KI-gestützt</span>
+                        <span class="badge badge-industry">Industrie 4.0</span>
+                    </div>
+                    <button class="feature-action" onclick="openFeatureModal('ai-learning')">
+                        <span>Demo ansehen</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Feature 2: Intelligenter Kalender -->
+                <div class="feature-card card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div class="icon-background"></div>
+                    </div>
+                    <h3 class="feature-title">Intelligenter Schulkalender</h3>
+                    <p class="feature-description">
+                        Mehr als nur ein Stundenplan: KI-optimierte Zeitplanung, automatische Konflikterkennung, 
+                        Integration von Vertretungsstunden und persönlichen Terminen.
+                    </p>
+                    <div class="feature-details">
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Automatische Stundenplan-Synchronisation</li>
+                            <li><i class="fas fa-check"></i> KI-gestützte Pausenoptimierung</li>
+                            <li><i class="fas fa-check"></i> Echtzeit-Updates bei Änderungen</li>
+                            <li><i class="fas fa-check"></i> Integration mit Google/Apple Calendar</li>
+                        </ul>
+                    </div>
+                    <div class="feature-badges">
+                        <span class="badge badge-smart">Smart</span>
+                        <span class="badge badge-sync">Echtzeit-Sync</span>
+                    </div>
+                    <button class="feature-action" onclick="openFeatureModal('smart-calendar')">
+                        <span>Demo ansehen</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Feature 3: Kommunikationszentrum -->
+                <div class="feature-card card-hover" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                        <div class="icon-background"></div>
+                    </div>
+                    <h3 class="feature-title">Vernetztes Kommunikationszentrum</h3>
+                    <p class="feature-description">
+                        Sichere Echtzeit-Kommunikation zwischen allen Beteiligten: Lehrer ↔ Schüler ↔ Eltern. 
+                        Inklusive Video-Konferenzen, Chats und automatisierten Updates.
+                    </p>
+                    <div class="feature-details">
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Ende-zu-Ende verschlüsselter Chat</li>
+                            <li><i class="fas fa-check"></i> Integrierte Video-Konferenzen</li>
+                            <li><i class="fas fa-check"></i> Automatisierte Eltern-Benachrichtigungen</li>
+                            <li><i class="fas fa-check"></i> DSGVO-konforme Nachrichtenarchivierung</li>
+                        </ul>
+                    </div>
+                    <div class="feature-badges">
+                        <span class="badge badge-secure">DSGVO</span>
+                        <span class="badge badge-realtime">Echtzeit</span>
+                    </div>
+                    <button class="feature-action" onclick="openFeatureModal('communication')">
+                        <span>Demo ansehen</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Feature 4: Leistungsanalytik -->
+                <div class="feature-card card-hover" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="icon-background"></div>
+                    </div>
+                    <h3 class="feature-title">Datengetriebene Leistungsanalytik</h3>
+                    <p class="feature-description">
+                        Fortschrittliche Analyse-Tools für Lehrer und Schulleitung. Visualisiere Trends, 
+                        erkenne frühzeitig Probleme und treffe datengestützte Entscheidungen.
+                    </p>
+                    <div class="feature-details">
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Echtzeit-Dashboards</li>
+                            <li><i class="fas fa-check"></i> Predictive Analytics</li>
+                            <li><i class="fas fa-check"></i> Automatische Berichtserstellung</li>
+                            <li><i class="fas fa-check"></i> Benchmarking mit ähnlichen Schulen</li>
+                        </ul>
+                    </div>
+                    <div class="feature-badges">
+                        <span class="badge badge-analytics">Big Data</span>
+                        <span class="badge badge-predictive">Predictive</span>
+                    </div>
+                    <button class="feature-action" onclick="openFeatureModal('analytics')">
+                        <span>Demo ansehen</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Feature 5: Aufgaben-Management -->
+                <div class="feature-card card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-tasks"></i>
+                        <div class="icon-background"></div>
+                    </div>
+                    <h3 class="feature-title">Intelligentes Aufgaben-Management</h3>
+                    <p class="feature-description">
+                        KI-gestützte Priorisierung, automatische Erinnerungen und Fortschrittsüberwachung. 
+                        Für Schüler, Lehrer und Eltern gleichermaßen optimiert.
+                    </p>
+                    <div class="feature-details">
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Automatische Prioritätsberechnung</li>
+                            <li><i class="fas fa-check"></i> KI-gestützte Zeitplanung</li>
+                            <li><i class="fas fa-check"></i> Plagiatserkennung integriert</li>
+                            <li><i class="fas fa-check"></i> Gruppenaufgaben mit Kollaboration</li>
+                        </ul>
+                    </div>
+                    <div class="feature-badges">
+                        <span class="badge badge-ai">KI-Optimierung</span>
+                        <span class="badge badge-collab">Kollaboration</span>
+                    </div>
+                    <button class="feature-action" onclick="openFeatureModal('task-management')">
+                        <span>Demo ansehen</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Feature 6: Eltern-Portal -->
+                <div class="feature-card card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                        <div class="icon-background"></div>
+                    </div>
+                    <h3 class="feature-title">Transparentes Eltern-Portal</h3>
+                    <p class="feature-description">
+                        Volle Transparenz für Eltern: Leistungsentwicklung, Anwesenheit, Kommunikation mit Lehrern 
+                        und automatische Benachrichtigungen bei wichtigen Ereignissen.
+                    </p>
+                    <div class="feature-details">
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Echtzeit-Leistungseinblicke</li>
+                            <li><i class="fas fa-check"></i> Digitale Elternsprechstunden</li>
+                            <li><i class="fas fa-check"></i> Automatische Fehlzeiten-Benachrichtigung</li>
+                            <li><i class="fas fa-check"></i> Schulveranstaltungen im Kalender</li>
+                        </ul>
+                    </div>
+                    <div class="feature-badges">
+                        <span class="badge badge-transparent">Transparent</span>
+                        <span class="badge badge-notify">Proaktiv</span>
+                    </div>
+                    <button class="feature-action" onclick="openFeatureModal('parent-portal')">
+                        <span>Demo ansehen</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="features-cta" data-aos="fade-up" data-aos-delay="500">
+                <a href="#all-features" class="btn btn-outline btn-lg">
+                    <i class="fas fa-list"></i>
+                    Alle 24 Features anzeigen
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industrie 4.0 Section -->
+    <section class="industry-section section-padding" id="industry">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Industrie <span class="gradient-text">4.0</span> im Bildungswesen</h2>
+                <p class="section-subtitle">Wie EduConnect die Prinzipien der vierten industriellen Revolution für Schulen nutzbar macht</p>
+            </div>
+            
+            <div class="industry-content">
+                <div class="industry-visual" data-aos="fade-right">
+                    <div class="industry-diagram">
+                        <div class="diagram-center">
+                            <div class="center-circle">
+                                <i class="fas fa-cogs"></i>
+                                <span>Industrie 4.0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="diagram-node node-1">
+                            <div class="node-icon">
+                                <i class="fas fa-network-wired"></i>
+                            </div>
+                            <div class="node-content">
+                                <h4>Vernetzung</h4>
+                                <p>IoT-Integration von Geräten, Personen und Systemen</p>
+                            </div>
+                            <div class="node-connection"></div>
+                        </div>
+                        
+                        <div class="diagram-node node-2">
+                            <div class="node-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="node-content">
+                                <h4>Datenanalyse</h4>
+                                <p>Big Data & Predictive Analytics für Bildung</p>
+                            </div>
+                            <div class="node-connection"></div>
+                        </div>
+                        
+                        <div class="diagram-node node-3">
+                            <div class="node-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="node-content">
+                                <h4>KI & Automatisierung</h4>
+                                <p>Maschinelles Lernen für personalisierte Bildung</p>
+                            </div>
+                            <div class="node-connection"></div>
+                        </div>
+                        
+                        <div class="diagram-node node-4">
+                            <div class="node-icon">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <div class="node-content">
+                                <h4>Cloud Computing</h4>
+                                <p>Skalierbare, sichere Cloud-Infrastruktur</p>
+                            </div>
+                            <div class="node-connection"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="industry-text" data-aos="fade-left">
+                    <div class="industry-points">
+                        <div class="point-item">
+                            <div class="point-number">01</div>
+                            <div class="point-content">
+                                <h3>Cyber-physische Systeme</h3>
+                                <p>EduConnect verbindet physische Schulressourcen (Klassenzimmer, Bücher, Geräte) mit digitalen Systemen für eine ganzheitliche Lernumgebung.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="point-item">
+                            <div class="point-number">02</div>
+                            <div class="point-content">
+                                <h3>IoT-Integration</h3>
+                                <p>Smarte Klassenzimmer, digitale Whiteboards und Lernmittel sind nahtlos in die Plattform integriert und tauschen Daten in Echtzeit aus.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="point-item">
+                            <div class="point-number">03</div>
+                            <div class="point-content">
+                                <h3>Echtzeit-Datenverarbeitung</h3>
+                                <p>Lernfortschritte, Anwesenheit und Interaktionen werden kontinuierlich analysiert, um sofortige Anpassungen und Interventionen zu ermöglichen.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="point-item">
+                            <div class="point-number">04</div>
+                            <div class="point-content">
+                                <h3>Dezentrale Entscheidungen</h3>
+                                <p>KI-Systeme treffen automatische Entscheidungen über Lernpfade, Ressourcenzuweisung und individuelle Unterstützung.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="industry-cta">
+                        <a href="#technology" class="btn btn-primary">
+                            <i class="fas fa-microscope"></i>
+                            Technologie im Detail
+                        </a>
+                        <a href="#case-studies" class="btn btn-outline">
+                            <i class="fas fa-file-alt"></i>
+                            Fallstudien ansehen
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Demo Section -->
+    <section class="demo-section section-padding" id="demo">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Interaktive <span class="gradient-text">Live Demo</span></h2>
+                <p class="section-subtitle">Teste EduConnect selbst - keine Anmeldung erforderlich</p>
+            </div>
+            
+            <div class="demo-container">
+                <div class="demo-tabs">
+                    <button class="demo-tab active" data-tab="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Dashboard
+                    </button>
+                    <button class="demo-tab" data-tab="calendar">
+                        <i class="fas fa-calendar-alt"></i>
+                        Kalender
+                    </button>
+                    <button class="demo-tab" data-tab="tasks">
+                        <i class="fas fa-tasks"></i>
+                        Aufgaben
+                    </button>
+                    <button class="demo-tab" data-tab="messages">
+                        <i class="fas fa-comments"></i>
+                        Nachrichten
+                    </button>
+                    <button class="demo-tab" data-tab="analytics">
+                        <i class="fas fa-chart-line"></i>
+                        Analytik
+                    </button>
+                    <button class="demo-tab" data-tab="ai-tutor">
+                        <i class="fas fa-robot"></i>
+                        KI-Tutor
+                    </button>
+                </div>
+                
+                <div class="demo-content">
+                    <!-- Dashboard Tab -->
+                    <div class="tab-pane active" id="tab-dashboard">
+                        <div class="demo-dashboard">
+                            <!-- Dashboard Header -->
+                            <div class="demo-header">
+                                <div class="user-info">
+                                    <div class="user-avatar">
+                                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Max" alt="Demo User">
+                                    </div>
+                                    <div class="user-details">
+                                        <h4>Max Mustermann</h4>
+                                        <p>Klasse 10b • Gymnasium Musterstadt</p>
+                                    </div>
+                                </div>
+                                <div class="demo-date">
+                                    <i class="fas fa-calendar-day"></i>
+                                    <span id="currentDate">Mittwoch, 15. November 2023</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Dashboard Widgets -->
+                            <div class="dashboard-widgets-demo">
+                                <!-- Widget 1: Heutiger Stundenplan -->
+                                <div class="widget-demo large">
+                                    <div class="widget-header">
+                                        <h4><i class="fas fa-calendar-day"></i> Heutiger Stundenplan</h4>
+                                        <button class="widget-action">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                    </div>
+                                    <div class="widget-body">
+                                        <div class="schedule-today" id="scheduleToday">
+                                            <!-- Dynamisch geladen -->
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Widget 2: Ausstehende Aufgaben -->
+                                <div class="widget-demo">
+                                    <div class="widget-header">
+                                        <h4><i class="fas fa-tasks"></i> Ausstehende Aufgaben</h4>
+                                        <span class="badge badge-danger" id="pendingCount">5</span>
+                                    </div>
+                                    <div class="widget-body">
+                                        <div class="tasks-list" id="demoTasks">
+                                            <!-- Dynamisch geladen -->
+                                        </div>
+                                        <button class="btn-add-task" onclick="addDemoTask()">
+                                            <i class="fas fa-plus"></i>
+                                            Neue Aufgabe
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Widget 3: KI-Empfehlungen -->
+                                <div class="widget-demo">
+                                    <div class="widget-header">
+                                        <h4><i class="fas fa-robot"></i> KI-Empfehlungen</h4>
+                                        <span class="badge badge-success">Neu</span>
+                                    </div>
+                                    <div class="widget-body">
+                                        <div class="ai-recommendations">
+                                            <div class="ai-message">
+                                                <div class="ai-avatar">
+                                                    <i class="fas fa-brain"></i>
+                                                </div>
+                                                <div class="ai-content">
+                                                    <p>Basierend auf deiner Lernaktivität empfehle ich:</p>
+                                                    <ul>
+                                                        <li>Mathe: Quadratische Funktionen (30min)</li>
+                                                        <li>Englisch: Present Perfect üben (20min)</li>
+                                                    </ul>
+                                                    <button class="btn btn-sm btn-primary">
+                                                        <i class="fas fa-play"></i>
+                                                        Starten
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Widget 4: Leistungsübersicht -->
+                                <div class="widget-demo large">
+                                    <div class="widget-header">
+                                        <h4><i class="fas fa-chart-line"></i> Leistungsentwicklung</h4>
+                                        <select class="form-select-sm" id="chartPeriod">
+                                            <option>Letzte 7 Tage</option>
+                                            <option>Letzter Monat</option>
+                                            <option>Dieses Schuljahr</option>
+                                        </select>
+                                    </div>
+                                    <div class="widget-body">
+                                        <canvas id="demoPerformanceChart" width="400" height="200"></canvas>
+                                    </div>
+                                </div>
+                                
+                                <!-- Widget 5: Schnellaktionen -->
+                                <div class="widget-demo">
+                                    <div class="widget-header">
+                                        <h4><i class="fas fa-bolt"></i> Schnellaktionen</h4>
+                                    </div>
+                                    <div class="widget-body">
+                                        <div class="quick-actions">
+                                            <button class="quick-action" onclick="demoSendMessage()">
+                                                <i class="fas fa-comment"></i>
+                                                Nachricht senden
+                                            </button>
+                                            <button class="quick-action" onclick="demoAddEvent()">
+                                                <i class="fas fa-calendar-plus"></i>
+                                                Termin erstellen
+                                            </button>
+                                            <button class="quick-action" onclick="demoSubmitHomework()">
+                                                <i class="fas fa-file-upload"></i>
+                                                Aufgabe abgeben
+                                            </button>
+                                            <button class="quick-action" onclick="demoJoinMeeting()">
+                                                <i class="fas fa-video"></i>
+                                                Meeting beitreten
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Widget 6: Neuigkeiten -->
+                                <div class="widget-demo">
+                                    <div class="widget-header">
+                                        <h4><i class="fas fa-newspaper"></i> Schulneuigkeiten</h4>
+                                    </div>
+                                    <div class="widget-body">
+                                        <div class="news-feed">
+                                            <div class="news-item">
+                                                <div class="news-date">Heute, 08:30</div>
+                                                <div class="news-content">
+                                                    <strong>Sportfest verschoben</strong>
+                                                    <p>Aufgrund der Wettervorhersage wird das Sportfest auf nächste Woche verschoben.</p>
+                                                </div>
+                                            </div>
+                                            <div class="news-item">
+                                                <div class="news-date">Gestern, 15:45</div>
+                                                <div class="news-content">
+                                                    <strong>Neuer Mathelehrer</strong>
+                                                    <p>Ab nächster Woche unterrichtet Herr Bauer die Klasse 10b in Mathematik.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Calendar Tab -->
+                    <div class="tab-pane" id="tab-calendar">
+                        <div class="demo-calendar-container">
+                            <div id="demoCalendar"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tasks Tab -->
+                    <div class="tab-pane" id="tab-tasks">
+                        <div class="demo-tasks-container">
+                            <!-- Aufgaben-Manager wird hier geladen -->
+                        </div>
+                    </div>
+                    
+                    <!-- Weitere Tabs werden ähnlich implementiert -->
+                </div>
+                
+                <div class="demo-controls">
+                    <div class="control-info">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Dies ist eine interaktive Demo. Alle Änderungen werden lokal gespeichert.</span>
+                    </div>
+                    <div class="control-buttons">
+                        <button class="btn btn-outline" onclick="resetDemo()">
+                            <i class="fas fa-redo"></i>
+                            Demo zurücksetzen
+                        </button>
+                        <button class="btn btn-primary" onclick="saveDemoData()">
+                            <i class="fas fa-save"></i>
+                            Fortschritt speichern
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section section-padding" id="pricing">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Einfache, transparente <span class="gradient-text">Preise</span></h2>
+                <p class="section-subtitle">Wähle das perfekte Paket für deine Schule. 30 Tage kostenlos testen.</p>
+            </div>
+            
+            <!-- Pricing Toggle -->
+            <div class="pricing-toggle" data-aos="fade-up" data-aos-delay="100">
+                <span class="toggle-label">Monatlich</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="pricingToggle">
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="toggle-label">Jährlich</span>
+                <span class="toggle-badge">2 Monate gratis</span>
+            </div>
+            
+            <!-- Pricing Cards -->
+            <div class="pricing-cards">
+                <!-- Basic Plan -->
+                <div class="pricing-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="pricing-header">
+                        <h3 class="plan-name">Basic</h3>
+                        <p class="plan-description">Für kleine Schulen & Arbeitsgemeinschaften</p>
+                        
+                        <div class="plan-price">
+                            <span class="price-amount" data-monthly="0" data-yearly="0">0</span>
+                            <span class="price-currency">€</span>
+                            <span class="price-period">/Monat</span>
+                        </div>
+                        
+                        <p class="price-note">Immer kostenlos</p>
+                    </div>
+                    
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Bis zu 50 Nutzer</li>
+                            <li><i class="fas fa-check"></i> Grundlegender Stundenplan</li>
+                            <li><i class="fas fa-check"></i> Aufgaben-Management</li>
+                            <li><i class="fas fa-check"></i> Basis-Kommunikation</li>
+                            <li><i class="fas fa-times"></i> KI-Lernpfade</li>
+                            <li><i class="fas fa-times"></i> Erweiterte Analytik</li>
+                            <li><i class="fas fa-times"></i> Eltern-Portal</li>
+                            <li><i class="fas fa-times"></i> Prioritäts-Support</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="pricing-footer">
+                        <button class="btn btn-outline btn-block" onclick="selectPlan('basic')">
+                            Kostenlos starten
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Pro Plan (Most Popular) -->
+                <div class="pricing-card popular" data-aos="fade-up" data-aos-delay="300">
+                    <div class="popular-badge">
+                        <i class="fas fa-crown"></i>
+                        Beliebteste Wahl
+                    </div>
+                    
+                    <div class="pricing-header">
+                        <h3 class="plan-name">Pro</h3>
+                        <p class="plan-description">Für mittelgroße Schulen & Schulverbünde</p>
+                        
+                        <div class="plan-price">
+                            <span class="price-amount" data-monthly="249" data-yearly="199">249</span>
+                            <span class="price-currency">€</span>
+                            <span class="price-period">/Monat</span>
+                        </div>
+                        
+                        <p class="price-note">Bei jährlicher Zahlung: <strong>199€/Monat</strong></p>
+                    </div>
+                    
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Bis zu 500 Nutzer</li>
+                            <li><i class="fas fa-check"></i> Vollständiges Feature-Set</li>
+                            <li><i class="fas fa-check"></i> KI-gestützte Lernpfade</li>
+                            <li><i class="fas fa-check"></i> Erweiterte Analytik</li>
+                            <li><i class="fas fa-check"></i> Eltern-Portal</li>
+                            <li><i class="fas fa-check"></i> API-Zugang</li>
+                            <li><i class="fas fa-check"></i> Prioritäts-Support</li>
+                            <li><i class="fas fa-times"></i> White-Label</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="pricing-footer">
+                        <button class="btn btn-primary btn-block" onclick="selectPlan('pro')">
+                            <i class="fas fa-rocket"></i>
+                            30 Tage kostenlos testen
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Enterprise Plan -->
+                <div class="pricing-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="pricing-header">
+                        <h3 class="plan-name">Enterprise</h3>
+                        <p class="plan-description">Für Schulträger & Großprojekte</p>
+                        
+                        <div class="plan-price">
+                            <span class="price-amount">Individuell</span>
+                        </div>
+                        
+                        <p class="price-note">Maßgeschneiderte Lösung</p>
+                    </div>
+                    
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Unbegrenzte Nutzer</li>
+                            <li><i class="fas fa-check"></i> White-Label Lösung</li>
+                            <li><i class="fas fa-check"></i> Vollständige API</li>
+                            <li><i class="fas fa-check"></i> On-Premise Installation</li>
+                            <li><i class="fas fa-check"></i> Dedizierter Support</li>
+                            <li><i class="fas fa-check"></i> Individuelle Entwicklung</li>
+                            <li><i class="fas fa-check"></i> SLA 99,9% Verfügbarkeit</li>
+                            <li><i class="fas fa-check"></i> Compliance-Zertifizierung</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="pricing-footer">
+                        <button class="btn btn-outline btn-block" onclick="requestEnterpriseDemo()">
+                            <i class="fas fa-phone-alt"></i>
+                            Persönliche Beratung
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pricing Comparison -->
+            <div class="pricing-comparison" data-aos="fade-up" data-aos-delay="500">
+                <h4>Vergleich aller Pläne</h4>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Basic</th>
+                                <th>Pro</th>
+                                <th>Enterprise</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Maximale Nutzer</td>
+                                <td>50</td>
+                                <td>500</td>
+                                <td>Unbegrenzt</td>
+                            </tr>
+                            <tr>
+                                <td>KI-Lernpfade</td>
+                                <td><i class="fas fa-times"></i></td>
+                                <td><i class="fas fa-check"></i></td>
+                                <td><i class="fas fa-check"></i></td>
+                            </tr>
+                            <tr>
+                                <td>Eltern-Portal</td>
+                                <td><i class="fas fa-times"></i></td>
+                                <td><i class="fas fa-check"></i></td>
+                                <td><i class="fas fa-check"></i></td>
+                            </tr>
+                            <tr>
+                                <td>API-Zugang</td>
+                                <td><i class="fas fa-times"></i></td>
+                                <td>Eingeschränkt</td>
+                                <td>Vollständig</td>
+                            </tr>
+                            <tr>
+                                <td>Support</td>
+                                <td>E-Mail</td>
+                                <td>Priority (24h)</td>
+                                <td>Dedicated</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- FAQ -->
+            <div class="pricing-faq" data-aos="fade-up" data-aos-delay="600">
+                <h4>Häufige Fragen</h4>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h5>Kann ich den Plan später wechseln?</h5>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Ja, du kannst jederzeit zwischen Plänen wechseln. Bei einem Upgrade wird der Differenzbetrag anteilig berechnet.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h5>Gibt es versteckte Kosten?</h5>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Nein. Alle Preise sind inklusive Mehrwertsteuer. Es gibt keine Einrichtungsgebühren oder versteckten Kosten.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h5>Was passiert nach der Testphase?</h5>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Nach 30 Tagen kannst du entweder ein kostenpflichtiges Paket wählen oder auf den kostenlosen Basic-Plan wechseln.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2 class="cta-title">Bereit für die Zukunft der Bildung?</h2>
+                <p class="cta-subtitle">Starte noch heute mit EduConnect und erlebe Industrie 4.0 in deiner Schule.</p>
+                
+                <div class="cta-buttons">
+                    <a href="register.html" class="btn btn-primary btn-xl">
+                        <i class="fas fa-rocket"></i>
+                        Kostenlos registrieren
+                    </a>
+                    <a href="#demo" class="btn btn-outline btn-xl">
+                        <i class="fas fa-play-circle"></i>
+                        Live Demo starten
+                    </a>
+                </div>
+                
+                <div class="cta-features">
+                    <div class="feature-check">
+                        <i class="fas fa-check-circle"></i>
+                        <span>30 Tage kostenlos testen</span>
+                    </div>
+                    <div class="feature-check">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Keine Kreditkarte erforderlich</span>
+                    </div>
+                    <div class="feature-check">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Jederzeit kündbar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Footer Columns -->
+                <div class="footer-columns">
+                    <!-- Column 1: About -->
+                    <div class="footer-col">
+                        <div class="footer-logo">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>EduConnect</span>
+                        </div>
+                        <p class="footer-description">
+                            Die führende Schulplattform für digitales Lernen im Zeitalter von Industrie 4.0. 
+                            Vernetzt, intelligent, sicher.
+                        </p>
+                        <div class="footer-social">
+                            <a href="#" class="social-link">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Column 2: Product -->
+                    <div class="footer-col">
+                        <h4 class="footer-title">Produkt</h4>
+                        <ul class="footer-links">
+                            <li><a href="#features">Features</a></li>
+                            <li><a href="#pricing">Preise</a></li>
+                            <li><a href="#demo">Demo</a></li>
+                            <li><a href="#security">Sicherheit</a></li>
+                            <li><a href="#api">API</a></li>
+                            <li><a href="#status">Status</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Column 3: Resources -->
+                    <div class="footer-col">
+                        <h4 class="footer-title">Ressourcen</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Dokumentation</a></li>
+                            <li><a href="#">Handbücher</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Webinare</a></li>
+                            <li><a href="#">Community</a></li>
+                            <li><a href="#">Support</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Column 4: Company -->
+                    <div class="footer-col">
+                        <h4 class="footer-title">Unternehmen</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Über uns</a></li>
+                            <li><a href="#">Karriere</a></li>
+                            <li><a href="#">Presse</a></li>
+                            <li><a href="#">Partner</a></li>
+                            <li><a href="#">Kontakt</a></li>
+                            <li><a href="#">Impressum</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Column 5: Legal -->
+                    <div class="footer-col">
+                        <h4 class="footer-title">Rechtliches</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Datenschutz</a></li>
+                            <li><a href="#">AGB</a></li>
+                            <li><a href="#">Cookie-Richtlinie</a></li>
+                            <li><a href="#">Nutzungsbedingungen</a></li>
+                            <li><a href="#">DSGVO</a></li>
+                            <li><a href="#">Compliance</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Footer Bottom -->
+                <div class="footer-bottom">
+                    <div class="footer-copyright">
+                        <p>&copy; 2025 EduConnect GmbH. Alle Rechte vorbehalten.</p>
+                        <p class="footer-note">
+                            Dies ist ein Demonstrationsprojekt für den Unterricht zum Thema "Industrie 4.0". 
+                            Alle Daten sind simuliert.
+                        </p>
+                    </div>
+                    
+                    <div class="footer-badges">
+                        <div class="badge-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>DSGVO konform</span>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-server"></i>
+                            <span>Hosted in Germany</span>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-leaf"></i>
+                            <span>CO₂-neutral</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Anmelden bei EduConnect
+                </h3>
+                <button class="modal-close" onclick="closeModal('loginModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">E-Mail Adresse</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Passwort</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Angemeldet bleiben</span>
+                        </label>
+                        <a href="#forgot-password" class="text-link">Passwort vergessen?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Anmelden
+                    </button>
+                </form>
+                
+                <div class="auth-divider">
+                    <span>Oder mit</span>
+                </div>
+                
+                <div class="auth-providers">
+                    <button class="auth-provider">
+                        <i class="fab fa-google"></i>
+                        Google
+                    </button>
+                    <button class="auth-provider">
+                        <i class="fab fa-microsoft"></i>
+                        Microsoft
+                    </button>
+                    <button class="auth-provider">
+                        <i class="fab fa-apple"></i>
+                        Apple
+                    </button>
+                </div>
+                
+                <div class="auth-switch">
+                    <p>Noch kein Konto? <a href="#register" onclick="showRegisterModal()">Registrieren</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Feature Demo Modal -->
+    <div class="modal modal-lg" id="featureModal">
+        <div class="modal-content">
+            <!-- Inhalt wird dynamisch geladen -->
+        </div>
+    </div>
+    
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    
+    <!-- Main App Script -->
+    <script src="js/app.js"></script>
+    <script src="js/modules/auth.js"></script>
+    <script src="js/modules/calendar.js"></script>
+    <script src="js/modules/tasks.js"></script>
+    <script src="js/modules/demo.js"></script>
+    <script src="js/modules/analytics.js"></script>
+    
+    <!-- Initialize -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+            simulateLoading();
+            initParticles();
+        });
+    </script>
+</body>
+</html>
